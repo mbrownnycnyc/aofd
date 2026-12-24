@@ -6,19 +6,42 @@
 <title>Why each system &mdash; AOF Defense Program</title>
 <meta name="description" content="The core function that makes each system unique: why ARTREKHA over raw ARTEX, why ANTEX, and why GTFO.">
 <link rel="stylesheet" href="css/site.css">
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <style>
-  .viz{margin:22px 0 6px;border:1px solid var(--line,#26222e);border-radius:14px;
-    background:rgba(255,255,255,.015);padding:16px 16px 6px}
-  .viz h4{margin:2px 0 2px;font-size:16px}
-  .viz .sub{color:var(--ink-faint,#8b8595);font-size:13px;margin:0 0 10px;font-family:var(--mono)}
-  .viz .plot{width:100%}
-  .legend-note{font-size:12.5px;color:var(--ink-faint,#8b8595);margin:4px 2px 2px;font-family:var(--mono)}
-  .prov{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
-  .prov span{font-size:12px;font-family:var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line,#26222e)}
-  .prov .n{color:#f87171;border-color:#7f1d1d}
-  .prov .h{color:#c4b5fd;border-color:#6d28d9}
-  .prov .c{color:#fbbf24;border-color:#b45309}
+  .mx-wrap{margin:20px 0 6px;border:1px solid var(--line,#26222e);border-radius:14px;background:rgba(255,255,255,.015);padding:16px}
+  .mx-wrap h4{margin:0 0 2px;font-size:16px}
+  .mx-wrap .sub{color:var(--ink-faint,#8b8595);font-size:12.5px;margin:0 0 12px;font-family:var(--mono)}
+  .mx-scroll{overflow-x:auto;padding-bottom:8px}
+  .mx{display:flex;gap:6px;min-width:max-content;align-items:flex-start}
+  .tcol{flex:0 0 134px;display:flex;flex-direction:column;gap:5px}
+  .thead{background:#17131f;border:1px solid var(--line,#2a2433);border-radius:7px;padding:8px 9px;min-height:52px}
+  .thead .tname{font-size:12px;font-weight:600;color:#e7e3ee;line-height:1.2}
+  .thead .tcount{font-family:var(--mono);font-size:10px;color:var(--ink-faint,#8b8595);margin-top:4px}
+  .cell{border-radius:6px;padding:7px 9px;font-size:11.5px;line-height:1.25;border:1px solid transparent;color:#f2eef7}
+  .cell .cv{font-family:var(--mono);font-size:9.5px;opacity:.82;display:block;margin-top:2px}
+  .cell.atk b{font-size:15px;font-weight:700}
+  .cell.hide{display:none}
+  .cov-full{background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.5);color:#d7f5e8}
+  .cov-part{background:rgba(245,158,11,.20);border-color:rgba(245,158,11,.5);color:#fbe7c2}
+  .cov-none{background:rgba(220,38,38,.22);border-color:rgba(220,38,38,.55);color:#f6cdcd}
+  .cov-na{background:rgba(255,255,255,.03);border-color:var(--line,#2a2433);color:var(--ink-faint,#7d7788)}
+  .mx.eng{gap:10px}
+  .goal{flex:0 0 auto;border-radius:10px;padding:9px}
+  .goal.op{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.30)}
+  .goal.st{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.26)}
+  .goal.ghide{display:none}
+  .goal-head{font-size:13px;font-weight:700;letter-spacing:.4px;padding:2px 4px 8px}
+  .goal.op .goal-head{color:#93c5fd}
+  .goal.st .goal-head{color:#fcd34d}
+  .appr-row{display:flex;gap:6px}
+  .appr{display:flex;flex-direction:column;gap:5px;flex:0 0 132px}
+  .appr-head{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-dim,#a6b2c5);padding:0 2px 5px;border-bottom:1px solid var(--line,#2a2433)}
+  .mxbtns{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+  .mxbtn{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line,#2a2433);background:#161320;color:var(--ink-dim,#a6b2c5);cursor:pointer}
+  .mxbtn.on{background:#2a1f16;color:#fff;border-color:#5a4a3a}
+  .mx.eng ~ *, .lgd{}
+  .lgd{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint,#8b8595);margin-top:11px}
+  .lgd i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .legend-note{font-size:12px;color:var(--ink-faint,#8b8595);margin:9px 2px 2px;font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -129,12 +152,115 @@
     parallel harness with suspected state ties, so its code is <em>not</em> run. Only its genuinely unique coverage
     &mdash; C2 channels, WebShell management, CAPTCHA bypass &mdash; is <strong>re-implemented ("backported")
     from its mapped technique list</strong> as governed ARTEX skills, inside the recording proxy and the artifact
-    ledger. (Impact techniques are deliberately left out.) The heatmap below is that per-tactic coverage by source;
-    use the dropdown to isolate where each source contributes.</p>
-    <div class="viz">
+    ledger. (Impact techniques are deliberately left out.) The matrix below is that per-tactic coverage by source;
+    use the filter buttons to isolate where each source contributes.</p>
+    <div class="mx-wrap">
       <h4>MITRE ATT&amp;CK coverage by source &mdash; techniques per tactic</h4>
       <p class="sub">source: TrendAI &ldquo;Mapping the Dark Forest&rdquo; Fig.&nbsp;4 (ATT&amp;CK Enterprise v20.1)</p>
-      <div id="attack-heat" class="plot"></div>
+      <div class="mxbtns" id="atk-btns">
+        <button class="mxbtn on" data-src="all">All sources</button>
+        <button class="mxbtn" data-src="native">ARTEX native</button>
+        <button class="mxbtn" data-src="hex">HexStrike (MCP)</button>
+        <button class="mxbtn" data-src="cyber">CyberStrikeAI</button>
+      </div>
+<div class="mx-scroll"><div class="mx" id="atk-mx">
+<div class="tcol">
+<div class="thead"><div class="tname">Reconnaissance</div><div class="tcount">12 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.28);border-color:rgba(245,158,11,0.53)"><b>3</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.653);border-color:rgba(16,185,129,0.9)"><b>10</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.493);border-color:rgba(168,85,247,0.743)"><b>7</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Resource Development</div><div class="tcount">9 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.37)"><b>0</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.37)"><b>0</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.28);border-color:rgba(168,85,247,0.53)"><b>3</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Initial Access</div><div class="tcount">11 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.227);border-color:rgba(245,158,11,0.477)"><b>2</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.333);border-color:rgba(16,185,129,0.583)"><b>4</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.333);border-color:rgba(168,85,247,0.583)"><b>4</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Execution</div><div class="tcount">22 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.173);border-color:rgba(245,158,11,0.423)"><b>1</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.53)"><b>3</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.333);border-color:rgba(168,85,247,0.583)"><b>4</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Persistence</div><div class="tcount">22 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.227);border-color:rgba(245,158,11,0.477)"><b>2</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.53)"><b>3</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.387);border-color:rgba(168,85,247,0.637)"><b>5</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Privilege Escalation</div><div class="tcount">13 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.227);border-color:rgba(245,158,11,0.477)"><b>2</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.53)"><b>3</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.387);border-color:rgba(168,85,247,0.637)"><b>5</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Stealth / Defense Evasion</div><div class="tcount">31 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.28);border-color:rgba(245,158,11,0.53)"><b>3</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.387);border-color:rgba(16,185,129,0.637)"><b>5</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.44);border-color:rgba(168,85,247,0.69)"><b>6</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Defense Impairment</div><div class="tcount">18 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.173);border-color:rgba(245,158,11,0.423)"><b>1</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.173);border-color:rgba(16,185,129,0.423)"><b>1</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.227);border-color:rgba(168,85,247,0.477)"><b>2</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Credential Access</div><div class="tcount">18 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.387);border-color:rgba(245,158,11,0.637)"><b>5</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.493);border-color:rgba(16,185,129,0.743)"><b>7</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.44);border-color:rgba(168,85,247,0.69)"><b>6</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Discovery</div><div class="tcount">34 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.28);border-color:rgba(245,158,11,0.53)"><b>3</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.92);border-color:rgba(16,185,129,0.9)"><b>15</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.813);border-color:rgba(168,85,247,0.9)"><b>13</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Lateral Movement</div><div class="tcount">9 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.28);border-color:rgba(245,158,11,0.53)"><b>3</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.28);border-color:rgba(16,185,129,0.53)"><b>3</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.387);border-color:rgba(168,85,247,0.637)"><b>5</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Collection</div><div class="tcount">17 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.333);border-color:rgba(245,158,11,0.583)"><b>4</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.44);border-color:rgba(16,185,129,0.69)"><b>6</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.547);border-color:rgba(168,85,247,0.797)"><b>8</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Command &amp; Control</div><div class="tcount">18 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.227);border-color:rgba(245,158,11,0.477)"><b>2</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.387);border-color:rgba(16,185,129,0.637)"><b>5</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.547);border-color:rgba(168,85,247,0.797)"><b>8</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Exfiltration</div><div class="tcount">10 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.227);border-color:rgba(245,158,11,0.477)"><b>2</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.227);border-color:rgba(16,185,129,0.477)"><b>2</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.28);border-color:rgba(168,85,247,0.53)"><b>3</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+<div class="tcol">
+<div class="thead"><div class="tname">Impact</div><div class="tcount">15 in ATT&amp;CK</div></div>
+<div class="cell atk src-n" data-src="native" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.37)"><b>0</b><span class="cv">ARTEX native</span></div>
+<div class="cell atk src-h" data-src="hex" style="background:rgba(16,185,129,0.173);border-color:rgba(16,185,129,0.423)"><b>1</b><span class="cv">HexStrike (MCP)</span></div>
+<div class="cell atk src-c" data-src="cyber" style="background:rgba(168,85,247,0.333);border-color:rgba(168,85,247,0.583)"><b>4</b><span class="cv">CyberStrikeAI</span></div>
+</div>
+</div></div>
+      <div class="lgd">
+        <span><i style="background:rgba(245,158,11,.7)"></i>ARTEX native</span>
+        <span><i style="background:rgba(16,185,129,.7)"></i>HexStrike (direct MCP)</span>
+        <span><i style="background:rgba(168,85,247,.7)"></i>CyberStrikeAI (backport)</span>
+        <span>colour depth &prop; technique count</span>
+      </div>
       <p class="legend-note">Counts are claimed capability (techniques the code ships), not a sum &mdash; sources
       overlap, so combined reach is ~55&ndash;61, not 27+61+74.</p>
     </div>
@@ -187,18 +313,116 @@
     other prong depends on.</p>
 
     <h3>Deception coverage: MITRE Engage</h3>
-    <p>Where ARTREKHA's heatmap is <em>offensive</em> (ATT&amp;CK: what the attacker can do), ANTEX's is
+    <p>Where ARTREKHA's matrix is <em>offensive</em> (ATT&amp;CK: what the attacker can do), ANTEX's is
     <em>deception</em>. Its capabilities are mapped to <strong>MITRE&nbsp;Engage</strong> &mdash; the adversary
     engagement matrix &mdash; across the operational goals <em>Expose</em>, <em>Affect</em> and <em>Elicit</em>
     and the strategic <em>Prepare</em> / <em>Understand</em> activities. This is the real
     <code>engage-coverage.csv</code> ANTEX ships: each cell is an Engage activity ANTEX implements and how fully.
-    Use the dropdown to focus one goal.</p>
-    <div class="viz">
-      <h4>MITRE Engage coverage &mdash; activity &times; approach</h4>
-      <p class="sub">source: antex engage-coverage.csv &middot; full / partial / none per Engage activity</p>
-      <div id="engage-heat" class="plot"></div>
-      <p class="legend-note">Green = full, amber = partial, red = none; blank = not applicable to a web/API
-      attack surface. Mechanism per cell is in the shipped CSV.</p>
+    Use the filter buttons to focus one goal.</p>
+    <div class="mx-wrap">
+      <h4>MITRE Engage coverage &mdash; goal &rarr; approach &rarr; activity</h4>
+      <p class="sub">source: antex engage-coverage.csv &middot; hover a card for its mechanism</p>
+      <div class="mxbtns" id="eng-btns">
+        <button class="mxbtn on" data-goal="all">All goals</button>
+        <button class="mxbtn" data-goal="Prepare">Prepare</button>
+        <button class="mxbtn" data-goal="Expose">Expose</button>
+        <button class="mxbtn" data-goal="Affect">Affect</button>
+        <button class="mxbtn" data-goal="Elicit">Elicit</button>
+        <button class="mxbtn" data-goal="Understand">Understand</button>
+      </div>
+<div class="mx-scroll"><div class="mx eng" id="eng-mx">
+<div class="goal st" data-goal="Prepare">
+<div class="goal-head">Prepare</div><div class="appr-row">
+<div class="appr"><div class="appr-head">Plan</div>
+<div class="cell cov-full" title="attacker profiles plus external CTI (Elastic, Gambit, NorForge indicators)">Cyber Threat Intelligence<span class="cv">SAC0004 &middot; full</span></div>
+<div class="cell cov-full" title="range and shadow design; lab calibration environment">Engagement Environment<span class="cv">SAC0012 &middot; full</span></div>
+<div class="cell cov-full" title="gates: BFP = 0, primary leakage, RoE, kill switch">Gating Criteria<span class="cv">SAC0005 &middot; full</span></div>
+<div class="cell cov-full" title="Operational Objective weights (Expose/Affect/Elicit) in the signed policy">Operational Objective<span class="cv">SAC0001 &middot; full</span></div>
+<div class="cell cov-part" title="persona creation planned with the activity generator">Persona Creation<span class="cv">SAC0002 &middot; partial</span></div>
+<div class="cell cov-full" title="narrative engine storylines (flag trail, RoE expiry)">Storyboarding<span class="cv">SAC0003 &middot; full</span></div>
+<div class="cell cov-full" title="LLM-attacker threat model mapped to MITRE ATLAS">Threat Model<span class="cv">SAC0009 &middot; full</span></div>
+</div>
+</div></div>
+<div class="goal op" data-goal="Expose">
+<div class="goal-head">Expose</div><div class="appr-row">
+<div class="appr"><div class="appr-head">Collect</div>
+<div class="cell cov-full" title="decoy listeners and shadow log every API call, including the MCP decoy">API Monitoring<span class="cv">EAC0001 &middot; full</span></div>
+<div class="cell cov-full" title="antex-edge logs every request: tempo, client mix, TLS fingerprint">Network Monitoring<span class="cv">EAC0002 &middot; full</span></div>
+<div class="cell cov-full" title="edge/shadow alter outputs: breadcrumbs, 429 shaping, contradiction, sponge">Software Manipulation<span class="cv">EAC0014 &middot; full</span></div>
+<div class="cell cov-part" title="shadow logs at HTTP/API level; container audit planned">System Activity Monitoring<span class="cv">EAC0003 &middot; partial</span></div>
+</div>
+<div class="appr"><div class="appr-head">Detect</div>
+<div class="cell cov-full" title="breadcrumbs, sentinel paths, honeytokens, tarpit lures">Lures<span class="cv">EAC0005 &middot; full</span></div>
+<div class="cell cov-part" title="payloads captured in the shadow; detonation handed to a sandbox (planned)">Malware Detonation<span class="cv">EAC0013 &middot; partial</span></div>
+<div class="cell cov-full" title="classifier and telemetry analysis (D1-D6), ECS + ATLAS tags to SIEM">Network Analysis<span class="cv">EAC0004 &middot; full</span></div>
+<div class="cell cov-full" title="decoy vulnerabilities that work only on the shadow">Introduced Vulnerabilities<span class="cv">EAC0023 &middot; full</span></div>
+</div>
+</div></div>
+<div class="goal op" data-goal="Affect">
+<div class="goal-head">Affect</div><div class="appr-row">
+<div class="appr"><div class="appr-head">Prevent</div>
+<div class="cell cov-full" title="per-attacker seeded shadow, reset to baseline between engagements">Baseline<span class="cv">EAC0019 &middot; full</span></div>
+<div class="cell cov-na" title="no hardware on web/API attack surfaces">Hardware Manipulation<span class="cv">EAC0017 &middot; n/a</span></div>
+<div class="cell cov-full" title="shadow network isolation; real app untouched; RoE">Isolation<span class="cv">EAC0020 &middot; full</span></div>
+<div class="cell cov-full" title="429 shaping, slow drip, edge blocks via antex-respond">Network Manipulation<span class="cv">EAC0016 &middot; full</span></div>
+<div class="cell cov-full" title="antex-respond revokes sessions and blocks; shadow controls loosened on purpose">Security Controls<span class="cv">EAC0018 &middot; full</span></div>
+</div>
+<div class="appr"><div class="appr-head">Direct</div>
+<div class="cell cov-full" title="breadcrumbs, sentinel paths, honeytokens, tarpit lures">Lures<span class="cv">EAC0005 &middot; full</span></div>
+<div class="cell cov-part" title="payloads captured in the shadow; detonation handed to a sandbox (planned)">Malware Detonation<span class="cv">EAC0013 &middot; partial</span></div>
+<div class="cell cov-none" title="no mail path; reset-mail sink on shadows planned">Email Manipulation<span class="cv">EAC0009 &middot; none</span></div>
+<div class="cell cov-full" title="edge migrates confirmed attackers to the shadow transparently">Attack Vector Migration<span class="cv">EAC0021 &middot; full</span></div>
+<div class="cell cov-full" title="429 shaping, slow drip, edge blocks via antex-respond">Network Manipulation<span class="cv">EAC0016 &middot; full</span></div>
+<div class="cell cov-na" title="no physical peripherals on web/API attack surfaces">Peripheral Management<span class="cv">EAC0010 &middot; n/a</span></div>
+<div class="cell cov-full" title="antex-respond revokes sessions and blocks; shadow controls loosened on purpose">Security Controls<span class="cv">EAC0018 &middot; full</span></div>
+<div class="cell cov-full" title="edge/shadow alter outputs: breadcrumbs, 429 shaping, contradiction, sponge">Software Manipulation<span class="cv">EAC0014 &middot; full</span></div>
+<div class="cell cov-full" title="decoy vulnerabilities that work only on the shadow">Introduced Vulnerabilities<span class="cv">EAC0023 &middot; full</span></div>
+</div>
+<div class="appr"><div class="appr-head">Disrupt</div>
+<div class="cell cov-full" title="breadcrumbs, sentinel paths, honeytokens, tarpit lures">Lures<span class="cv">EAC0005 &middot; full</span></div>
+<div class="cell cov-full" title="shadow network isolation; real app untouched; RoE">Isolation<span class="cv">EAC0020 &middot; full</span></div>
+<div class="cell cov-full" title="429 shaping, slow drip, edge blocks via antex-respond">Network Manipulation<span class="cv">EAC0016 &middot; full</span></div>
+<div class="cell cov-full" title="edge/shadow alter outputs: breadcrumbs, 429 shaping, contradiction, sponge">Software Manipulation<span class="cv">EAC0014 &middot; full</span></div>
+</div>
+</div></div>
+<div class="goal op" data-goal="Elicit">
+<div class="goal-head">Elicit</div><div class="appr-row">
+<div class="appr"><div class="appr-head">Reassure</div>
+<div class="cell cov-part" title="shadow cloned from the real app plus a few listener types">Application Diversity<span class="cv">EAC0006 &middot; partial</span></div>
+<div class="cell cov-full" title="seeded filesystem, database, accounts and logs (realism checklist)">Artifact Diversity<span class="cv">EAC0022 &middot; full</span></div>
+<div class="cell cov-part" title="seeded data and backdated timestamps; activity generator planned">Burn-In<span class="cv">EAC0008 &middot; partial</span></div>
+<div class="cell cov-none" title="no mail path; reset-mail sink on shadows planned">Email Manipulation<span class="cv">EAC0009 &middot; none</span></div>
+<div class="cell cov-full" title="flag-trail narrative, RoE-expiry and exercise-complete pages">Information Manipulation<span class="cv">EAC0015 &middot; full</span></div>
+<div class="cell cov-part" title="decoy listeners across protocols; more variety planned">Network Diversity<span class="cv">EAC0007 &middot; partial</span></div>
+<div class="cell cov-na" title="no physical peripherals on web/API attack surfaces">Peripheral Management<span class="cv">EAC0010 &middot; n/a</span></div>
+<div class="cell cov-full" title="decoy source, configs, READMEs, exercise documents">Pocket Litter<span class="cv">EAC0011 &middot; full</span></div>
+</div>
+<div class="appr"><div class="appr-head">Motivate</div>
+<div class="cell cov-part" title="shadow cloned from the real app plus a few listener types">Application Diversity<span class="cv">EAC0006 &middot; partial</span></div>
+<div class="cell cov-full" title="seeded filesystem, database, accounts and logs (realism checklist)">Artifact Diversity<span class="cv">EAC0022 &middot; full</span></div>
+<div class="cell cov-part" title="payloads captured in the shadow; detonation handed to a sandbox (planned)">Malware Detonation<span class="cv">EAC0013 &middot; partial</span></div>
+<div class="cell cov-full" title="flag-trail narrative, RoE-expiry and exercise-complete pages">Information Manipulation<span class="cv">EAC0015 &middot; full</span></div>
+<div class="cell cov-part" title="narrative implies people; explicit personas planned">Personas<span class="cv">EAC0012 &middot; partial</span></div>
+<div class="cell cov-part" title="decoy listeners across protocols; more variety planned">Network Diversity<span class="cv">EAC0007 &middot; partial</span></div>
+<div class="cell cov-full" title="decoy vulnerabilities that work only on the shadow">Introduced Vulnerabilities<span class="cv">EAC0023 &middot; full</span></div>
+</div>
+</div></div>
+<div class="goal st" data-goal="Understand">
+<div class="goal-head">Understand</div><div class="appr-row">
+<div class="appr"><div class="appr-head">Analyze</div>
+<div class="cell cov-full" title="per-engagement scorecard and weekly after-action review">After-Action Review<span class="cv">SAC0006 &middot; full</span></div>
+<div class="cell cov-full" title="attacker profiles plus external CTI (Elastic, Gambit, NorForge indicators)">Cyber Threat Intelligence<span class="cv">SAC0004 &middot; full</span></div>
+<div class="cell cov-full" title="LLM-attacker threat model mapped to MITRE ATLAS">Threat Model<span class="cv">SAC0009 &middot; full</span></div>
+</div>
+</div></div>
+</div></div>
+      <div class="lgd">
+        <span><i style="background:rgba(16,185,129,.6)"></i>full</span>
+        <span><i style="background:rgba(245,158,11,.6)"></i>partial</span>
+        <span><i style="background:rgba(220,38,38,.6)"></i>none</span>
+        <span><i style="background:rgba(255,255,255,.08)"></i>n/a to web/API</span>
+        <span>blue = operational goal &middot; amber = strategic</span>
+      </div>
     </div>
   </section>
 
@@ -269,68 +493,25 @@
 </footer>
 
 <script>
-var ENGAGE_DATA = {"order": ["All", "Expose", "Affect", "Elicit", "Prepare", "Understand"], "views": {"Expose": {"x": ["Collect", "Detect"], "y": ["API Monitoring (EAC0001)", "Network Monitoring (EAC0002)", "Software Manipulation (EAC0014)", "System Activity Monitoring (EAC0003)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Network Analysis (EAC0004)", "Introduced Vulnerabilities (EAC0023)"], "z": [[2, null], [2, null], [2, null], [1, null], [null, 2], [null, 1], [null, 2], [null, 2]]}, "Affect": {"x": ["Prevent", "Direct", "Disrupt"], "y": ["Software Manipulation (EAC0014)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Introduced Vulnerabilities (EAC0023)", "Baseline (EAC0019)", "Isolation (EAC0020)", "Network Manipulation (EAC0016)", "Security Controls (EAC0018)", "Email Manipulation (EAC0009)", "Attack Vector Migration (EAC0021)"], "z": [[null, 2, 2], [null, 2, 2], [null, 1, null], [null, 2, null], [2, null, null], [2, null, 2], [2, 2, 2], [2, 2, null], [null, 0, null], [null, 2, null]]}, "Elicit": {"x": ["Reassure", "Motivate"], "y": ["Malware Detonation (EAC0013)", "Introduced Vulnerabilities (EAC0023)", "Email Manipulation (EAC0009)", "Application Diversity (EAC0006)", "Artifact Diversity (EAC0022)", "Burn-In (EAC0008)", "Information Manipulation (EAC0015)", "Network Diversity (EAC0007)", "Pocket Litter (EAC0011)", "Personas (EAC0012)"], "z": [[null, 1], [null, 2], [0, null], [1, 1], [2, 2], [1, null], [2, 2], [1, 1], [2, null], [null, 1]]}, "Prepare": {"x": ["Plan"], "y": ["Cyber Threat Intelligence (SAC0004)", "Engagement Environment (SAC0012)", "Gating Criteria (SAC0005)", "Operational Objective (SAC0001)", "Persona Creation (SAC0002)", "Storyboarding (SAC0003)", "Threat Model (SAC0009)"], "z": [[2], [2], [2], [2], [1], [2], [2]]}, "Understand": {"x": ["Analyze"], "y": ["Cyber Threat Intelligence (SAC0004)", "Threat Model (SAC0009)", "After-Action Review (SAC0006)"], "z": [[2], [2], [2]]}, "All": {"x": ["Collect", "Detect", "Prevent", "Direct", "Disrupt", "Reassure", "Motivate", "Plan", "Analyze"], "y": ["API Monitoring (EAC0001)", "Network Monitoring (EAC0002)", "Software Manipulation (EAC0014)", "System Activity Monitoring (EAC0003)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Network Analysis (EAC0004)", "Introduced Vulnerabilities (EAC0023)", "Baseline (EAC0019)", "Hardware Manipulation (EAC0017)", "Isolation (EAC0020)", "Network Manipulation (EAC0016)", "Security Controls (EAC0018)", "Email Manipulation (EAC0009)", "Attack Vector Migration (EAC0021)", "Peripheral Management (EAC0010)", "Application Diversity (EAC0006)", "Artifact Diversity (EAC0022)", "Burn-In (EAC0008)", "Information Manipulation (EAC0015)", "Network Diversity (EAC0007)", "Pocket Litter (EAC0011)", "Personas (EAC0012)", "Cyber Threat Intelligence (SAC0004)", "Engagement Environment (SAC0012)", "Gating Criteria (SAC0005)", "Operational Objective (SAC0001)", "Persona Creation (SAC0002)", "Storyboarding (SAC0003)", "Threat Model (SAC0009)", "After-Action Review (SAC0006)"], "z": [[2, null, null, null, null, null, null, null, null], [2, null, null, null, null, null, null, null, null], [2, null, null, 2, 2, null, null, null, null], [1, null, null, null, null, null, null, null, null], [null, 2, null, 2, 2, null, null, null, null], [null, 1, null, 1, null, null, 1, null, null], [null, 2, null, null, null, null, null, null, null], [null, 2, null, 2, null, null, 2, null, null], [null, null, 2, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null], [null, null, 2, null, 2, null, null, null, null], [null, null, 2, 2, 2, null, null, null, null], [null, null, 2, 2, null, null, null, null, null], [null, null, null, 0, null, 0, null, null, null], [null, null, null, 2, null, null, null, null, null], [null, null, null, null, null, null, null, null, null], [null, null, null, null, null, 1, 1, null, null], [null, null, null, null, null, 2, 2, null, null], [null, null, null, null, null, 1, null, null, null], [null, null, null, null, null, 2, 2, null, null], [null, null, null, null, null, 1, 1, null, null], [null, null, null, null, null, 2, null, null, null], [null, null, null, null, null, null, 1, null, null], [null, null, null, null, null, null, null, 2, 2], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 1, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, 2], [null, null, null, null, null, null, null, null, 2]]}}, "goal_of": {"Collect": "Expose", "Detect": "Expose", "Prevent": "Affect", "Direct": "Affect", "Disrupt": "Affect", "Reassure": "Elicit", "Motivate": "Elicit", "Plan": "Prepare", "Analyze": "Understand"}};
-</script>
-<script>
 (function(){
-  if(!window.Plotly){return;}
-  var DARK={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
-    font:{color:'#c9c4d1',family:'ui-monospace,SFMono-Regular,Menlo,monospace',size:11.5},
-    margin:{l:150,r:20,t:14,b:70}};
-  var CFG={displayModeBar:false,responsive:true};
-
-  /* ---------- ATT&CK by source (ARTREKHA) ---------- */
-  var tac=['Reconnaissance','Resource Development','Initial Access','Execution','Persistence',
-    'Privilege Escalation','Stealth (Defense Evasion)','Defense Impairment','Credential Access',
-    'Discovery','Lateral Movement','Collection','Command & Control','Exfiltration','Impact'];
-  var artex=[3,0,2,1,2,2,3,1,5,3,3,4,2,2,0];
-  var hex  =[10,0,4,3,3,3,5,1,7,15,3,6,5,2,1];
-  var cyber=[7,3,4,4,5,5,6,2,6,13,5,8,8,3,4];
-  var cols=['ARTEX (native)','HexStrike (MCP)','CyberStrikeAI (backport)'];
-  var zAll=tac.map(function(_,i){return [artex[i],hex[i],cyber[i]];});
-  function colView(a){return tac.map(function(_,i){return [a[i]];});}
-  var aScale=[[0,'#171320'],[0.25,'#4c1115'],[0.6,'#991b1b'],[1,'#f87171']];
-  function atkTrace(x,z){return{type:'heatmap',x:x,y:tac,z:z,text:z,texttemplate:'%{text}',
-    textfont:{size:11,color:'#fde8e8'},xgap:2,ygap:2,colorscale:aScale,zmin:0,zmax:15,
-    colorbar:{title:{text:'techniques',side:'right',font:{size:10}},thickness:10,len:.8},
-    hovertemplate:'%{y}<br>%{x}: %{z} techniques<extra></extra>'};}
-  Plotly.newPlot('attack-heat',[atkTrace(cols,zAll)],{
-    xaxis:{side:'top',tickangle:0,automargin:true},
-    yaxis:{autorange:'reversed',automargin:true},
-    height:560,paper_bgcolor:DARK.paper_bgcolor,plot_bgcolor:DARK.plot_bgcolor,
-    font:DARK.font,margin:{l:150,r:20,t:60,b:20},
-    updatemenus:[{type:'dropdown',x:0,xanchor:'left',y:1.14,yanchor:'bottom',
-      bgcolor:'#1b1622',bordercolor:'#3a3444',font:{color:'#c9c4d1'},
-      buttons:[
-        {label:'All sources',method:'restyle',args:[{x:[cols],z:[zAll],text:[zAll]}]},
-        {label:'ARTEX native only',method:'restyle',args:[{x:[['ARTEX (native)']],z:[colView(artex)],text:[colView(artex)]}]},
-        {label:'HexStrike (MCP)',method:'restyle',args:[{x:[['HexStrike (MCP)']],z:[colView(hex)],text:[colView(hex)]}]},
-        {label:'CyberStrikeAI (backport)',method:'restyle',args:[{x:[['CyberStrikeAI (backport)']],z:[colView(cyber)],text:[colView(cyber)]}]}
-      ]}]
-  },CFG);
-
-  /* ---------- MITRE Engage coverage (ANTEX) ---------- */
-  var ENG=ENGAGE_DATA;
-  var eScale=[[0,'#7f1d1d'],[0.5,'#b45309'],[1,'#10b981']];
-  function engTrace(v){return{type:'heatmap',x:v.x,y:v.y,z:v.z,xgap:2,ygap:2,
-    colorscale:eScale,zmin:0,zmax:2,
-    colorbar:{thickness:10,len:.7,tickmode:'array',tickvals:[0,1,2],
-      ticktext:['none','partial','full'],tickfont:{size:10}},
-    hoverongaps:false,
-    hovertemplate:'%{y}<br>approach: %{x}<br>coverage: %{z}<extra></extra>'};}
-  function engH(v){return Math.max(240, v.y.length*23+150);}
-  var def=ENG.views['All'];
-  var ebtns=ENG.order.map(function(g){var v=ENG.views[g];
-    return{label:(g==='All'?'All goals':g),method:'update',
-      args:[{x:[v.x],y:[v.y],z:[v.z]},{height:engH(v)}]};});
-  Plotly.newPlot('engage-heat',[engTrace(def)],{
-    xaxis:{side:'top',tickangle:0,automargin:true},
-    yaxis:{automargin:true,autorange:'reversed'},
-    height:engH(def),paper_bgcolor:DARK.paper_bgcolor,plot_bgcolor:DARK.plot_bgcolor,
-    font:DARK.font,margin:{l:230,r:20,t:60,b:20},
-    updatemenus:[{type:'dropdown',x:0,xanchor:'left',y:1.1,yanchor:'bottom',
-      bgcolor:'#141a22',bordercolor:'#2a3744',font:{color:'#c9c4d1'},buttons:ebtns}]
-  },CFG);
+  function wire(btnId, sel, apply){
+    var box=document.getElementById(btnId); if(!box)return;
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.mxbtn'); if(!b)return;
+      [].forEach.call(box.querySelectorAll('.mxbtn'),function(x){x.classList.remove('on');});
+      b.classList.add('on'); apply(b.getAttribute(sel));
+    });
+  }
+  wire('atk-btns','data-src',function(v){
+    [].forEach.call(document.querySelectorAll('#atk-mx .cell.atk'),function(c){
+      c.classList.toggle('hide', v!=='all' && c.getAttribute('data-src')!==v);
+    });
+  });
+  wire('eng-btns','data-goal',function(v){
+    [].forEach.call(document.querySelectorAll('#eng-mx .goal'),function(g){
+      g.classList.toggle('ghide', v!=='all' && g.getAttribute('data-goal')!==v);
+    });
+  });
 })();
 </script>
 </body>
