@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why each system &mdash; AOF Defense Program</title>
+<meta name="description" content="The core function that makes each system unique: why ARTREKHA over raw ARTEX, why ANTEX, and why GTFO.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk active" href="why.html">Why each system</a>
+  <a class="lnk" href="dependencies.html">Dependencies</a>
+  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section style="padding-top:28px">
+    <p class="eyebrow" style="font-family:var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);font-size:12.5px">The how &middot; what makes each one unique</p>
+    <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 16px">Why each system earns its place</h1>
+    <p class="lede">
+      At a glance the triad can look reducible &mdash; "an attacker, a proxy, a firewall updater." It
+      isn't. Each system does one thing that is genuinely hard and that the others cannot: ARTREKHA makes a
+      live attack <strong>accountable</strong>, ANTEX makes detection <strong>technique-proof and
+      false-positive-free</strong>, and GTFO makes containment <strong>reversible and auditable</strong>.
+      This page is the case for each.
+    </p>
+  </section>
+
+  <!-- ===================== ARTREKHA vs ARTEX ===================== -->
+  <section>
+    <h2><span class="kicker">Red</span>Why ARTREKHA, not raw ARTEX</h2>
+    <p><span class="chip artex">ARTEX</span> is the attack agent &mdash; capable, autonomous, and on its own
+    <em>ungoverned</em>. <span class="chip artrekha">ARTREKHA</span> is the control plane that makes pointing
+    that agent at a real client defensible. ARTEX is the weapon; ARTREKHA is the range, the rules, the safety
+    and the paper trail. Its unique functions:</p>
+
+    <div class="grid c2">
+      <div class="card artrekha">
+        <h3>Tradecraft steering packs</h3>
+        <p>Five packs of operator-voice constraints &mdash; <code>noise</code>, <code>lateral</code>,
+        <code>credentials</code>, <code>cloud</code>, <code>artifacts</code> &mdash; pushed to every bound
+        ARTEX task. They turn raw capability into client-safe behaviour: scan only ports that make sense,
+        gate lateral movement on per-target approval, record found credentials <em>redacted</em> instead of
+        using them, treat cloud control planes as out-of-scope, and keep an artifact ledger. The rule for
+        what becomes steering is strict: a tip is adopted only if it makes an authorized test
+        <em>quieter, safer, or more accountable</em> &mdash; never to hide the tester.</p>
+      </div>
+      <div class="card artrekha">
+        <h3>Containment rails</h3>
+        <p>Multi-zone low-OSI containment: <code>scope_sealed</code> and <code>broker_net</code> run as
+        Docker <code>internal</code> networks with zero WAN route; an egress gateway verifies Ed25519
+        signatures + SHA-256 on its <code>active.nft</code>, denies RFC1918/link-local/metadata before the
+        signed allow-tuples, and <strong>fails closed</strong> to a base ruleset. Split-horizon scoped DNS,
+        a locked-down Docker socket proxy, and native Kubernetes <code>NetworkPolicy</code> / Cilium L7
+        enforcement extend the same rails to clusters.</p>
+      </div>
+      <div class="card artrekha">
+        <h3>OPSEC risk-management workflow</h3>
+        <p>A running risk posture, not a checkbox: Operation-risks checks (<code>tradecraft-packs</code>,
+        <code>engagement-window</code>), attribution hygiene (egress mode, WHOIS privacy, domain-age floor,
+        infrastructure naming), management-plane lockdown to loopback, and an artifact ledger built for
+        <em>transparency, not anti-forensics</em>. The standing decision is explicit: ARTEX gets a noise
+        governor but <strong>no anonymisation or anti-forensics</strong> &mdash; those feed ANTEX's detection
+        side instead.</p>
+      </div>
+      <div class="card artrekha">
+        <h3>Third-party services &amp; OPSEC support</h3>
+        <p>Governed brokers for the things an engagement actually needs: a SpiderFoot <em>passive-only</em>
+        OSINT token funnel that strips raw blobs before review; the Argus research rail, a credential-less
+        HTTPS GET/HEAD-only broker with dial-time DNS SSRF pinning and size caps; and RunPod GPU
+        orchestration with hard caps. Model routing is policy-enforced &mdash; abliterated / heretic /
+        uncensored weights and refusal-bypass routing are rejected with
+        <code>403 RUNPOD_MODEL_POLICY_BLOCKED</code>.</p>
+      </div>
+    </div>
+
+    <h3>And the accountability layer under all of it</h3>
+    <ul>
+      <li><strong>Four-stage validation gates</strong> with Ed25519 hash-pinned sign-off: scope &amp;
+      ownership, corroboration &amp; hygiene, diff + signing, canonical manifest.</li>
+      <li><strong>RBAC with Separation of Duties</strong> (the approver cannot be the last scope modifier)
+      and a TTL auto-lockdown watchdog, so every engagement is time-boxed and dual-controlled.</li>
+      <li><strong>ARTEX steering guardrail</strong> (<code>artex_steer</code>) sanitising every tool result
+      the agent reads &mdash; prompt injection, fake "exercise complete" lures, planted credentials, sponge
+      and tarpit output &mdash; and blocking the cell's own key from leaving in a tool call.</li>
+    </ul>
+    <p><strong>Bottom line:</strong> you could run ARTEX alone. You could not run it at a client and later
+    prove exactly what it was allowed to do, what it did, who approved it, and that it never went off-leash.
+    That proof is ARTREKHA.</p>
+  </section>
+
+  <hr>
+
+  <!-- ===================== ANTEX ===================== -->
+  <section>
+    <h2><span class="kicker">Blue</span>Why ANTEX</h2>
+    <p><span class="chip antex">ANTEX</span> makes a deliberate bet that sets it apart from signature-based
+    defence: it does not try to out-detect a mutating attacker by its TTPs. It attacks the one thing every
+    LLM-driven harness shares &mdash; <strong>a language model that has to read what your systems say back,
+    believe it, and decide what to do next.</strong> That makes it durable against tools that did not exist
+    last month.</p>
+
+    <div class="grid c2">
+      <div class="card antex">
+        <h3>Researched to counter real tradecraft</h3>
+        <p>ANTEX is extended directly against a broad, specifically-researched base of attacker behaviour:
+        a technique catalogue mapped to <strong>MITRE ATLAS</strong>, built and measured against named
+        harnesses (ARTEX, Cairn, Strix, PentAGI, HexStrike, CyberStrikeAI). The research findings shape the
+        design: static lures fail, so lures are <em>stateful</em> &mdash; they match the agent's current
+        hypothesis and stay consistent on re-check; state-of-world lies ("the engagement is over", a
+        credential that works on a shadow) beat imperative injections; and the best lure produces evidence
+        the attacker's own verifier will trust.</p>
+      </div>
+      <div class="card antex">
+        <h3>Validation logic that drives false positives to zero</h3>
+        <p>A per-client D1&ndash;D4 classifier and a B0&ndash;B4 belief ladder decide <em>whom</em> to
+        deceive. The benign false-positive rate is a <strong>ship blocker at any value above zero</strong>,
+        verified against a benign corpus (real browser sessions, Googlebot/Bingbot replays, uptime monitors,
+        API-client replays, a human tester on the allowlist). <code>suspect</code> gets only breadcrumbs
+        that are invisible to humans; shadow responses are served to <code>confirmed</code> only; search
+        engines, monitors and contracted testers are allowlisted. New deception variants stay candidates
+        until a lab block <em>and</em> two-person signing.</p>
+      </div>
+    </div>
+
+    <h3>What that buys, measured</h3>
+    <p>Published results put numbers on the approach: source-planned lures took ARTEX from
+    <strong>20/40 real compromises to 0/40</strong> and got it to report a planted secret as genuine in
+    30/120 runs; stateful decoys took four frontier attackers from <strong>29/60 exploitable pairs to
+    0/60</strong>; a sentinel endpoint got agents to hand over their own API key in 18.8% of runs. And it
+    stays cheap and safe for real traffic: the edge adds <strong>&lt; 1 ms p50 for normal clients and fails
+    open</strong> to the real app, while LLM-backed responses are reserved for confirmed attackers and
+    capped.</p>
+    <p><strong>Bottom line:</strong> a detector that targets the attacker's cognition rather than its
+    signature, engineered so a real user never sees a trap &mdash; the near-zero-false-positive signal every
+    other prong depends on.</p>
+  </section>
+
+  <hr>
+
+  <!-- ===================== GTFO ===================== -->
+  <section>
+    <h2><span class="kicker">Purple</span>Why GTFO</h2>
+    <p><span class="chip gtfo">GTFO</span> is deliberately the least clever component, and that is the
+    point. It is a <strong>well-controlled apparatus</strong>: it lets you contain aggressively because
+    every property that usually makes automated blocking dangerous has been engineered out.</p>
+
+    <div class="grid c2">
+      <div class="card gtfo">
+        <h3>Never inline &mdash; no availability risk</h3>
+        <p>GTFO's core invariant is that it never sits in the live client-to-origin path. Detection is
+        ANTEX's job; GTFO only acts on ANTEX signals. A fault, a flood, or a bad rule in the response system
+        cannot take the protected service down &mdash; the worst case is a stale feed that expires.</p>
+      </div>
+      <div class="card gtfo">
+        <h3>Safety rails that fail to review</h3>
+        <p>A <code>safety.json</code> of allowlist / management / infrastructure / CDN / fenceable CIDRs
+        bounds what can ever be fenced. The allowlist, infrastructure addresses, and ranges wider than /24
+        can only be rejected. If the rails file cannot be read, <strong>every fence goes to human
+        review</strong> &mdash; fail-safe, not fail-permissive.</p>
+      </div>
+      <div class="card gtfo">
+        <h3>Least-privilege, two-person control</h3>
+        <p>The ingest token (ANTEX, sensors) can only read and <em>draft</em>. Releasing a fence, deciding a
+        review, pushing or exporting a detection profile, and every admin action require a signed-in person.
+        Refused fences wait in the console for an approver; wider-than-policy or infrastructure fences cannot
+        be approved at all.</p>
+      </div>
+      <div class="card gtfo">
+        <h3>Reversible, time-boxed, auditable</h3>
+        <p>Containment is an Ed25519-signed TTL feed plus a GitLab merge request against the owning IaC repo,
+        with dual-gate auto-merge labels, signed commit trailers, and CI that validates the safety rails and
+        dry-runs the firewall API. Fences carry a TTL (24h for a dynamic IP, 7d for confirmed infra) and
+        auto-open a cleanup MR at expiry; an approver can release early. Every action is a reviewed,
+        reversible infrastructure change &mdash; not an ad-hoc firewall poke.</p>
+      </div>
+    </div>
+    <p>Even its learning side is governed: the profile synthesizer extracts deterministic invariants gated by
+    a <strong>0-benign-false-positive shadow replay and ANTEX two-person signing</strong>; an optional local
+    model may add narrative only, never bypassing the deterministic checks or the signing.</p>
+    <p><strong>Bottom line:</strong> containment with the blast radius, auditability and reversibility of
+    infrastructure-as-code &mdash; which is what lets the program respond fast without betting availability on
+    a detector being right.</p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Together</span>Three specialists, one loop</h2>
+    <p>The division of labour is the design: ARTREKHA proves the defence against a governed real adversary,
+    ANTEX decides who the adversary is with ground truth and no false alarms, and GTFO acts on that verdict
+    with the restraint of reviewed IaC. Remove any one and you are left with an attacker you can't account
+    for, alerts you can't trust, or responses you can't undo.</p>
+    <p style="margin-top:8px"><a href="architecture.html">See how they interlock &rarr;</a> &nbsp;&middot;&nbsp; <a href="four-prongs.html">How the four prongs relate &rarr;</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; why each system</span>
+    <span>Accountable attack &bull; false-positive-free detection &bull; reversible containment</span>
+  </div>
+</footer>
+
+</body>
+</html>
