@@ -6,6 +6,20 @@
 <title>Why each system &mdash; AOF Defense Program</title>
 <meta name="description" content="The core function that makes each system unique: why ARTREKHA over raw ARTEX, why ANTEX, and why GTFO.">
 <link rel="stylesheet" href="css/site.css">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  .viz{margin:22px 0 6px;border:1px solid var(--line,#26222e);border-radius:14px;
+    background:rgba(255,255,255,.015);padding:16px 16px 6px}
+  .viz h4{margin:2px 0 2px;font-size:16px}
+  .viz .sub{color:var(--ink-faint,#8b8595);font-size:13px;margin:0 0 10px;font-family:var(--mono)}
+  .viz .plot{width:100%}
+  .legend-note{font-size:12.5px;color:var(--ink-faint,#8b8595);margin:4px 2px 2px;font-family:var(--mono)}
+  .prov{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+  .prov span{font-size:12px;font-family:var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line,#26222e)}
+  .prov .n{color:#f87171;border-color:#7f1d1d}
+  .prov .h{color:#c4b5fd;border-color:#6d28d9}
+  .prov .c{color:#fbbf24;border-color:#b45309}
+</style>
 </head>
 <body>
 
@@ -96,6 +110,34 @@
     <p><strong>Bottom line:</strong> you could run ARTEX alone. You could not run it at a client and later
     prove exactly what it was allowed to do, what it did, who approved it, and that it never went off-leash.
     That proof is ARTREKHA.</p>
+
+    <h3>Where the attack coverage comes from</h3>
+    <p>ARTEX on its own is a mid-breadth agent: an independent cross-framework study
+    (<em>TrendAI, &ldquo;Mapping the Dark Forest,&rdquo; 2026-12-10</em>, which mapped nine agentic offensive
+    frameworks to <strong>MITRE ATT&amp;CK Enterprise v20.1</strong>) scored ARTEX's Go planner-plus-workers at
+    <strong>27 techniques</strong> &mdash; strong in Credential Access, thin in Reconnaissance, Discovery and
+    Impact. ARTREKHA widens that reach from two outside sources, and <em>how</em> each is adopted matters:</p>
+    <div class="prov">
+      <span class="n">&#9632; ARTEX native &mdash; 27, the agent's own skills</span>
+      <span class="h">&#9632; HexStrike AI &mdash; direct MCP integration (its tools run inside the cell)</span>
+      <span class="c">&#9632; CyberStrikeAI &mdash; unique techniques re-implemented from its mapped list</span>
+    </div>
+    <p style="margin-top:10px"><strong>HexStrike AI</strong> is a Level-0 tool server (150 MCP functions), not a
+    competing harness &mdash; ARTEX already speaks MCP, so it is wired in <em>directly</em> as a contained cell
+    service and its tools (subfinder, httpx, katana, nuclei, &hellip;) appear alongside ARTEX's own, closing the
+    Reconnaissance and Discovery gaps. <strong>CyberStrikeAI</strong> is different: it is a retired, supply-chain-risky
+    parallel harness with suspected state ties, so its code is <em>not</em> run. Only its genuinely unique coverage
+    &mdash; C2 channels, WebShell management, CAPTCHA bypass &mdash; is <strong>re-implemented ("backported")
+    from its mapped technique list</strong> as governed ARTEX skills, inside the recording proxy and the artifact
+    ledger. (Impact techniques are deliberately left out.) The heatmap below is that per-tactic coverage by source;
+    use the dropdown to isolate where each source contributes.</p>
+    <div class="viz">
+      <h4>MITRE ATT&amp;CK coverage by source &mdash; techniques per tactic</h4>
+      <p class="sub">source: TrendAI &ldquo;Mapping the Dark Forest&rdquo; Fig.&nbsp;4 (ATT&amp;CK Enterprise v20.1)</p>
+      <div id="attack-heat" class="plot"></div>
+      <p class="legend-note">Counts are claimed capability (techniques the code ships), not a sum &mdash; sources
+      overlap, so combined reach is ~55&ndash;61, not 27+61+74.</p>
+    </div>
   </section>
 
   <hr>
@@ -143,6 +185,21 @@
     <p><strong>Bottom line:</strong> a detector that targets the attacker's cognition rather than its
     signature, engineered so a real user never sees a trap &mdash; the near-zero-false-positive signal every
     other prong depends on.</p>
+
+    <h3>Deception coverage: MITRE Engage</h3>
+    <p>Where ARTREKHA's heatmap is <em>offensive</em> (ATT&amp;CK: what the attacker can do), ANTEX's is
+    <em>deception</em>. Its capabilities are mapped to <strong>MITRE&nbsp;Engage</strong> &mdash; the adversary
+    engagement matrix &mdash; across the operational goals <em>Expose</em>, <em>Affect</em> and <em>Elicit</em>
+    and the strategic <em>Prepare</em> / <em>Understand</em> activities. This is the real
+    <code>engage-coverage.csv</code> ANTEX ships: each cell is an Engage activity ANTEX implements and how fully.
+    Use the dropdown to focus one goal.</p>
+    <div class="viz">
+      <h4>MITRE Engage coverage &mdash; activity &times; approach</h4>
+      <p class="sub">source: antex engage-coverage.csv &middot; full / partial / none per Engage activity</p>
+      <div id="engage-heat" class="plot"></div>
+      <p class="legend-note">Green = full, amber = partial, red = none; blank = not applicable to a web/API
+      attack surface. Mechanism per cell is in the shipped CSV.</p>
+    </div>
   </section>
 
   <hr>
@@ -211,5 +268,70 @@
   </div>
 </footer>
 
+<script>
+var ENGAGE_DATA = {"order": ["All", "Expose", "Affect", "Elicit", "Prepare", "Understand"], "views": {"Expose": {"x": ["Collect", "Detect"], "y": ["API Monitoring (EAC0001)", "Network Monitoring (EAC0002)", "Software Manipulation (EAC0014)", "System Activity Monitoring (EAC0003)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Network Analysis (EAC0004)", "Introduced Vulnerabilities (EAC0023)"], "z": [[2, null], [2, null], [2, null], [1, null], [null, 2], [null, 1], [null, 2], [null, 2]]}, "Affect": {"x": ["Prevent", "Direct", "Disrupt"], "y": ["Software Manipulation (EAC0014)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Introduced Vulnerabilities (EAC0023)", "Baseline (EAC0019)", "Isolation (EAC0020)", "Network Manipulation (EAC0016)", "Security Controls (EAC0018)", "Email Manipulation (EAC0009)", "Attack Vector Migration (EAC0021)"], "z": [[null, 2, 2], [null, 2, 2], [null, 1, null], [null, 2, null], [2, null, null], [2, null, 2], [2, 2, 2], [2, 2, null], [null, 0, null], [null, 2, null]]}, "Elicit": {"x": ["Reassure", "Motivate"], "y": ["Malware Detonation (EAC0013)", "Introduced Vulnerabilities (EAC0023)", "Email Manipulation (EAC0009)", "Application Diversity (EAC0006)", "Artifact Diversity (EAC0022)", "Burn-In (EAC0008)", "Information Manipulation (EAC0015)", "Network Diversity (EAC0007)", "Pocket Litter (EAC0011)", "Personas (EAC0012)"], "z": [[null, 1], [null, 2], [0, null], [1, 1], [2, 2], [1, null], [2, 2], [1, 1], [2, null], [null, 1]]}, "Prepare": {"x": ["Plan"], "y": ["Cyber Threat Intelligence (SAC0004)", "Engagement Environment (SAC0012)", "Gating Criteria (SAC0005)", "Operational Objective (SAC0001)", "Persona Creation (SAC0002)", "Storyboarding (SAC0003)", "Threat Model (SAC0009)"], "z": [[2], [2], [2], [2], [1], [2], [2]]}, "Understand": {"x": ["Analyze"], "y": ["Cyber Threat Intelligence (SAC0004)", "Threat Model (SAC0009)", "After-Action Review (SAC0006)"], "z": [[2], [2], [2]]}, "All": {"x": ["Collect", "Detect", "Prevent", "Direct", "Disrupt", "Reassure", "Motivate", "Plan", "Analyze"], "y": ["API Monitoring (EAC0001)", "Network Monitoring (EAC0002)", "Software Manipulation (EAC0014)", "System Activity Monitoring (EAC0003)", "Lures (EAC0005)", "Malware Detonation (EAC0013)", "Network Analysis (EAC0004)", "Introduced Vulnerabilities (EAC0023)", "Baseline (EAC0019)", "Hardware Manipulation (EAC0017)", "Isolation (EAC0020)", "Network Manipulation (EAC0016)", "Security Controls (EAC0018)", "Email Manipulation (EAC0009)", "Attack Vector Migration (EAC0021)", "Peripheral Management (EAC0010)", "Application Diversity (EAC0006)", "Artifact Diversity (EAC0022)", "Burn-In (EAC0008)", "Information Manipulation (EAC0015)", "Network Diversity (EAC0007)", "Pocket Litter (EAC0011)", "Personas (EAC0012)", "Cyber Threat Intelligence (SAC0004)", "Engagement Environment (SAC0012)", "Gating Criteria (SAC0005)", "Operational Objective (SAC0001)", "Persona Creation (SAC0002)", "Storyboarding (SAC0003)", "Threat Model (SAC0009)", "After-Action Review (SAC0006)"], "z": [[2, null, null, null, null, null, null, null, null], [2, null, null, null, null, null, null, null, null], [2, null, null, 2, 2, null, null, null, null], [1, null, null, null, null, null, null, null, null], [null, 2, null, 2, 2, null, null, null, null], [null, 1, null, 1, null, null, 1, null, null], [null, 2, null, null, null, null, null, null, null], [null, 2, null, 2, null, null, 2, null, null], [null, null, 2, null, null, null, null, null, null], [null, null, null, null, null, null, null, null, null], [null, null, 2, null, 2, null, null, null, null], [null, null, 2, 2, 2, null, null, null, null], [null, null, 2, 2, null, null, null, null, null], [null, null, null, 0, null, 0, null, null, null], [null, null, null, 2, null, null, null, null, null], [null, null, null, null, null, null, null, null, null], [null, null, null, null, null, 1, 1, null, null], [null, null, null, null, null, 2, 2, null, null], [null, null, null, null, null, 1, null, null, null], [null, null, null, null, null, 2, 2, null, null], [null, null, null, null, null, 1, 1, null, null], [null, null, null, null, null, 2, null, null, null], [null, null, null, null, null, null, 1, null, null], [null, null, null, null, null, null, null, 2, 2], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 1, null], [null, null, null, null, null, null, null, 2, null], [null, null, null, null, null, null, null, 2, 2], [null, null, null, null, null, null, null, null, 2]]}}, "goal_of": {"Collect": "Expose", "Detect": "Expose", "Prevent": "Affect", "Direct": "Affect", "Disrupt": "Affect", "Reassure": "Elicit", "Motivate": "Elicit", "Plan": "Prepare", "Analyze": "Understand"}};
+</script>
+<script>
+(function(){
+  if(!window.Plotly){return;}
+  var DARK={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+    font:{color:'#c9c4d1',family:'ui-monospace,SFMono-Regular,Menlo,monospace',size:11.5},
+    margin:{l:150,r:20,t:14,b:70}};
+  var CFG={displayModeBar:false,responsive:true};
+
+  /* ---------- ATT&CK by source (ARTREKHA) ---------- */
+  var tac=['Reconnaissance','Resource Development','Initial Access','Execution','Persistence',
+    'Privilege Escalation','Stealth (Defense Evasion)','Defense Impairment','Credential Access',
+    'Discovery','Lateral Movement','Collection','Command & Control','Exfiltration','Impact'];
+  var artex=[3,0,2,1,2,2,3,1,5,3,3,4,2,2,0];
+  var hex  =[10,0,4,3,3,3,5,1,7,15,3,6,5,2,1];
+  var cyber=[7,3,4,4,5,5,6,2,6,13,5,8,8,3,4];
+  var cols=['ARTEX (native)','HexStrike (MCP)','CyberStrikeAI (backport)'];
+  var zAll=tac.map(function(_,i){return [artex[i],hex[i],cyber[i]];});
+  function colView(a){return tac.map(function(_,i){return [a[i]];});}
+  var aScale=[[0,'#171320'],[0.25,'#4c1115'],[0.6,'#991b1b'],[1,'#f87171']];
+  function atkTrace(x,z){return{type:'heatmap',x:x,y:tac,z:z,text:z,texttemplate:'%{text}',
+    textfont:{size:11,color:'#fde8e8'},xgap:2,ygap:2,colorscale:aScale,zmin:0,zmax:15,
+    colorbar:{title:{text:'techniques',side:'right',font:{size:10}},thickness:10,len:.8},
+    hovertemplate:'%{y}<br>%{x}: %{z} techniques<extra></extra>'};}
+  Plotly.newPlot('attack-heat',[atkTrace(cols,zAll)],{
+    xaxis:{side:'top',tickangle:0,automargin:true},
+    yaxis:{autorange:'reversed',automargin:true},
+    height:560,paper_bgcolor:DARK.paper_bgcolor,plot_bgcolor:DARK.plot_bgcolor,
+    font:DARK.font,margin:{l:150,r:20,t:60,b:20},
+    updatemenus:[{type:'dropdown',x:0,xanchor:'left',y:1.14,yanchor:'bottom',
+      bgcolor:'#1b1622',bordercolor:'#3a3444',font:{color:'#c9c4d1'},
+      buttons:[
+        {label:'All sources',method:'restyle',args:[{x:[cols],z:[zAll],text:[zAll]}]},
+        {label:'ARTEX native only',method:'restyle',args:[{x:[['ARTEX (native)']],z:[colView(artex)],text:[colView(artex)]}]},
+        {label:'HexStrike (MCP)',method:'restyle',args:[{x:[['HexStrike (MCP)']],z:[colView(hex)],text:[colView(hex)]}]},
+        {label:'CyberStrikeAI (backport)',method:'restyle',args:[{x:[['CyberStrikeAI (backport)']],z:[colView(cyber)],text:[colView(cyber)]}]}
+      ]}]
+  },CFG);
+
+  /* ---------- MITRE Engage coverage (ANTEX) ---------- */
+  var ENG=ENGAGE_DATA;
+  var eScale=[[0,'#7f1d1d'],[0.5,'#b45309'],[1,'#10b981']];
+  function engTrace(v){return{type:'heatmap',x:v.x,y:v.y,z:v.z,xgap:2,ygap:2,
+    colorscale:eScale,zmin:0,zmax:2,
+    colorbar:{thickness:10,len:.7,tickmode:'array',tickvals:[0,1,2],
+      ticktext:['none','partial','full'],tickfont:{size:10}},
+    hoverongaps:false,
+    hovertemplate:'%{y}<br>approach: %{x}<br>coverage: %{z}<extra></extra>'};}
+  function engH(v){return Math.max(240, v.y.length*23+150);}
+  var def=ENG.views['All'];
+  var ebtns=ENG.order.map(function(g){var v=ENG.views[g];
+    return{label:(g==='All'?'All goals':g),method:'update',
+      args:[{x:[v.x],y:[v.y],z:[v.z]},{height:engH(v)}]};});
+  Plotly.newPlot('engage-heat',[engTrace(def)],{
+    xaxis:{side:'top',tickangle:0,automargin:true},
+    yaxis:{automargin:true,autorange:'reversed'},
+    height:engH(def),paper_bgcolor:DARK.paper_bgcolor,plot_bgcolor:DARK.plot_bgcolor,
+    font:DARK.font,margin:{l:230,r:20,t:60,b:20},
+    updatemenus:[{type:'dropdown',x:0,xanchor:'left',y:1.1,yanchor:'bottom',
+      bgcolor:'#141a22',bordercolor:'#2a3744',font:{color:'#c9c4d1'},buttons:ebtns}]
+  },CFG);
+})();
+</script>
 </body>
 </html>
