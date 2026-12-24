@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External dependencies &mdash; AOF Defense Program</title>
+<meta name="description" content="The external systems the AOF apparatus depends on, the trust boundary each sits behind, and what happens if it fails.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk active" href="dependencies.html">Dependencies</a>
+  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section style="padding-top:28px">
+    <p class="eyebrow" style="font-family:var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);font-size:12.5px">The how &middot; external surface</p>
+    <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 16px">External dependencies</h1>
+    <p class="lede">
+      The apparatus is small on purpose, but it does not stand alone. Each external dependency is itself
+      an ingress point &mdash; which is exactly what <a href="four-prongs.html">prong 02</a> is about &mdash; so
+      every one is listed here with the trust boundary it sits behind and its failure mode.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The protected thing</span>What the whole apparatus defends</h2>
+    <div class="grid c2">
+      <div class="card"><div class="role">Origin &middot; emerald</div><h3><span class="chip ext">Synapse</span> Matrix homeserver</h3>
+      <p>The service being protected. It is never exposed directly; ANTEX fronts it. The apparatus adds zero
+      code to Synapse and never sits in a position to take it offline.</p></div>
+      <div class="card"><div class="role">Origin &middot; emerald</div><h3><span class="chip ext">MAS</span> Matrix Authentication Service</h3>
+      <p>Synapse's companion auth service, fronted on its own path. Treated as part of the protected origin:
+      real clients reach it through the edge; flagged clients never do.</p></div>
+    </div>
+    <div class="callout"><h4>Protected, not modified</h4><p>The defining constraint is that the origin is a
+    dependency the apparatus <em>serves</em>, not one it <em>alters</em>. Everything is additive and
+    removable; pull the apparatus out and Synapse + MAS keep running exactly as before.</p></div>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Infrastructure</span>What the apparatus leans on</h2>
+    <table>
+      <thead><tr><th>Dependency</th><th>Role in the apparatus</th><th>Trust boundary / failure mode</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="chip ext">pfSense + HAProxy</span><br>perimeter</td>
+          <td>VLAN routing and the fronting proxy; polls GTFO's blocklist and enforces it. The single
+          enforcement point for containment.</td>
+          <td>Trusted perimeter. If GTFO is unreachable it simply keeps serving the last list until expiry &mdash;
+          fail-open to availability, never an outage of the origin.</td>
+        </tr>
+        <tr>
+          <td><span class="chip ext">LiteLLM</span><br>governed model gateway</td>
+          <td>The single, governed path through which the ARTEX agent's reasoning model is reached. Every
+          attacker inference is brokered, rate-limited and logged here.</td>
+          <td>Governance boundary. If it is down, the red fleet cannot think and simply stops &mdash; the
+          defense degrades safely to "no emulated adversary", not to an ungoverned one. See
+          <a href="attacker-governance.html">Adversary &amp; governance</a>.</td>
+        </tr>
+        <tr>
+          <td><span class="chip ext">Loki</span><br>bundled with GTFO</td>
+          <td>Record of fences, signals and the lead-up telemetry the synthesizer turns into attacker
+          profiles. The memory of the learning loop.</td>
+          <td>Observability boundary. Loss degrades forensics and profile synthesis; it does not affect
+          live detection or containment.</td>
+        </tr>
+        <tr>
+          <td><span class="chip ext">Container runtime</span><br>Docker on the host</td>
+          <td>Runs every component of all three systems as containers on a single NixOS host.</td>
+          <td>Platform boundary. Host-level compromise is out of the apparatus's threat model; it is handled
+          by host hardening, not by ANTEX/GTFO/ARTREKHA.</td>
+        </tr>
+        <tr>
+          <td><span class="chip ext">Reasoning model</span><br>behind LiteLLM</td>
+          <td>Drives ARTEX's exploration and exploitation decisions. Reached only via the governed gateway,
+          never directly.</td>
+          <td>See the dedicated page &mdash; the choice of model, and the deliberate rejection of an
+          uncensored one, is an architectural decision in its own right.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Dependencies as surface</span>Why this list is a prong, not an appendix</h2>
+    <p>Listing dependencies is not bookkeeping &mdash; it <em>is</em> prong 02. Each row above is a place where
+    someone else's code, uptime or trust decision enters the system. The apparatus manages that the same way
+    it manages any surface:</p>
+    <ul>
+      <li><strong>Minimize the count.</strong> Five infrastructure dependencies and two protected services. A
+      small dependency set is a small ingress set.</li>
+      <li><strong>Bound each one's blast radius.</strong> Every failure mode in the table degrades <em>one</em>
+      capability, never the origin's availability. That is the core invariant applied to dependencies:
+      nothing the apparatus relies on can take the protected service down.</li>
+      <li><strong>Prefer fail-safe defaults.</strong> The perimeter fails open to availability; the governed
+      model fails closed to "no adversary". Each dependency fails in the direction that preserves the thing
+      that matters most for its role.</li>
+    </ul>
+    <p style="margin-top:14px"><a href="attacker-governance.html">How the adversary's model is governed &mdash; and the uncensored model we did not build &rarr;</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; external dependencies</span>
+    <span>Every dependency is an ingress &mdash; and a bounded one</span>
+  </div>
+</footer>
+
+</body>
+</html>

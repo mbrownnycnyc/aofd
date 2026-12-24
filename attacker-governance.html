@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversary &amp; governance &mdash; AOF Defense Program</title>
+<meta name="description" content="How the ARTEX attack agent's reasoning model is governed, and the deliberate architectural decision to reject an uncensored / abliterated model.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk" href="dependencies.html">Dependencies</a>
+  <a class="lnk active" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section style="padding-top:28px">
+    <p class="eyebrow" style="font-family:var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);font-size:12.5px">The how &middot; the adversary's mind</p>
+    <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 16px">Adversary &amp; governance</h1>
+    <p class="lede">
+      ARTEX is a real, learning adversary &mdash; which is only safe because its reasoning runs on a
+      <strong>governed model behind a single brokered gateway</strong>. This page records how that works, and
+      why the apparatus deliberately does <em>not</em> use an uncensored ("abliterated") model to drive it.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The model layer</span>How ARTEX thinks</h2>
+    <p>The ARTEX agent plans, explores and decides what to try next by querying a large language model. In
+    this apparatus that model is reached through exactly one path:</p>
+    <div class="flow">
+      <span class="step">ARTEX agent</span><span class="arr">&rarr;</span>
+      <span class="step">signed scope (enforcer)</span><span class="arr">&rarr;</span>
+      <span class="step">LiteLLM gateway</span><span class="arr">&rarr;</span>
+      <span class="step">governed model</span>
+    </div>
+    <p>Every inference the adversary makes is brokered by <span class="chip ext">LiteLLM</span>: authenticated,
+    rate-limited, attributable to an engagement, and logged. The agent cannot reach a model by any other route.
+    This is what makes "a real adversary on a leash" true at the level of the agent's <em>thinking</em>, not
+    just its network actions.</p>
+    <div class="grid c3">
+      <div class="card"><h3>Brokered</h3><p>One gateway, one set of credentials, one audit trail. No direct
+      model calls from inside the cell.</p></div>
+      <div class="card"><h3>Attributable</h3><p>Every call is tied to a signed engagement, so the red fleet's
+      reasoning is reviewable after the fact.</p></div>
+      <div class="card"><h3>Fail-closed</h3><p>If the gateway is unavailable, the adversary stops. The safe
+      degradation is "no emulated attacker", never an ungoverned one.</p></div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- ===================== DECISION RECORD ===================== -->
+  <section>
+    <h2><span class="kicker">Decision record</span>The uncensored model we deliberately did not build</h2>
+
+    <div class="callout stop">
+      <h4>Decision: reject the abliterated / &ldquo;heretic&rdquo; model</h4>
+      <p>A recurring proposal was to drive ARTEX with a self-hosted, <strong>abliterated</strong> model &mdash;
+      a Qwen variant with its refusal behaviour surgically removed ("heretic" is the shorthand for that
+      technique) &mdash; typically stood up on a disposable Google&nbsp;Colab runtime, bypassing the governed
+      gateway. <strong>The apparatus does not do this, and no skill to automate it was built.</strong> The
+      attacker uses the existing governed model instead.</p>
+    </div>
+
+    <h3>Why it was proposed</h3>
+    <p>The surface-level appeal is obvious: a red-team agent occasionally hits its own model's safety refusals
+    mid-engagement ("I won't help with that"), which is friction when the whole point is to emulate an
+    attacker. An uncensored model never refuses, so the agent never stalls.</p>
+
+    <h3>Why it was rejected</h3>
+    <ul>
+      <li><strong>It defeats the core property of the whole program.</strong> The apparatus's value is that the
+      adversary is <em>governed</em> &mdash; bounded, attributable, reviewable. An abliterated model on an
+      off-platform runtime is the opposite of every one of those words. It would trade the one thing that makes
+      a live attacker safe for a marginal reduction in friction.</li>
+      <li><strong>It removes a safety layer to make tooling more capable at harm.</strong> Abliteration exists
+      to strip the guardrails that cause a model to decline dangerous requests. Automating its creation &mdash;
+      as a reusable "skill" &mdash; is building a general-purpose way to produce guardrail-free models, whose
+      output is not confined to this homelab. That is a line the program does not cross, regardless of the
+      authorized context around it.</li>
+      <li><strong>It bypasses the governed gateway.</strong> Standing a model up on Colab routes the adversary's
+      reasoning around LiteLLM entirely &mdash; no brokering, no rate limit, no audit trail, no fail-closed. It
+      quietly deletes the model-layer governance described at the top of this page.</li>
+      <li><strong>The problem it solves is better solved in scope.</strong> Refusal friction is an authorization
+      and framing problem, not a reason to remove safety. The right fixes live inside the governance model: a
+      clearly signed engagement scope, a well-specified task given to the governed model, and human approval for
+      the genuinely sensitive steps. Those keep the adversary effective <em>and</em> accountable.</li>
+    </ul>
+
+    <h3>What we do instead</h3>
+    <table>
+      <thead><tr><th>Instead of&hellip;</th><th>The apparatus uses&hellip;</th></tr></thead>
+      <tbody>
+        <tr><td>An uncensored model that never refuses</td><td>The governed model, with engagement scope signed by an approver so legitimate red-team actions are already authorized</td></tr>
+        <tr><td>A disposable Colab runtime off-platform</td><td>The LiteLLM gateway, so every inference is brokered, logged and attributable</td></tr>
+        <tr><td>Removing safety to reduce friction</td><td>Tightening <em>authorization</em> to reduce friction &mdash; scope and approval, not abliteration</td></tr>
+        <tr><td>A reusable skill to mass-produce guardrail-free models</td><td>No such skill &mdash; the capability is intentionally absent from the program</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h4>Recorded on purpose</h4>
+      <p>A good architecture captures the roads not taken. This one is here because the question will come up
+      again, and the answer should be written down once: the program keeps its adversary <em>real</em> by
+      making it capable and persistent, not by making it ungoverned.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; adversary &amp; governance</span>
+    <span>A real adversary, on a leash</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOF Defense Program &mdash; ANTEX / GTFO / ARTREKHA</title>
+<meta name="description" content="An always-on defensive apparatus built from three cooperating systems: ANTEX (deception), GTFO (containment) and ARTREKHA (governed adversary emulation). A four-pronged approach to the defensive lifecycle.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk active" href="index.html">Overview</a>
+  <a class="lnk" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk" href="dependencies.html">Dependencies</a>
+  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">An always-on defensive apparatus</p>
+    <h1>Three systems, <span class="g">one defensive lifecycle</span>.</h1>
+    <p class="pitch">
+      The <b>AOF defense program</b> turns a familiar truth &mdash; that defense is a
+      <b>lifecycle, not a wall</b> &mdash; into working software. Four prongs operate at four
+      elevations: shrink the <b>attack surface</b>, govern the <b>vulnerabilities</b> that
+      arrive through it, <b>respond</b> faster when something gets through, and run <b>deception</b>
+      that tells a real intruder apart from noise and quietly boxes them in.
+    </p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section>
+    <h2><span class="kicker">Elevator pitch</span>What this is, in a breath</h2>
+    <p class="lede">
+      AOF is a small, opinionated apparatus for defending a service &mdash; here, a Matrix
+      (Synapse) homeserver &mdash; without ever touching the service itself. An
+      inline layer of deception sits in front of the origin and decides, request by request,
+      whether a caller is a normal client or an adversary. A separate, out-of-band orchestrator
+      acts <em>only</em> on that verdict to contain the adversary at the network edge. And a
+      governed red-team harness continuously attacks the whole thing under signed authorization,
+      so the defense is proven against a real, learning adversary rather than a checklist.
+    </p>
+    <div class="flow" style="margin-top:22px">
+      <span class="step">Reduce what's exposed</span><span class="arr">&rarr;</span>
+      <span class="step">Govern what comes through it</span><span class="arr">&rarr;</span>
+      <span class="step">Respond fast when it's breached</span><span class="arr">&rarr;</span>
+      <span class="step">Deceive to separate real from noise</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The cast</span>Three cooperating systems</h2>
+    <div class="grid c3">
+      <div class="card antex">
+        <div class="role">Blue &mdash; inline</div>
+        <h3>ANTEX</h3>
+        <p>Layer-7 deception and edge inspection that fronts the protected service. It owns
+        client <em>state</em>: normal, suspect, confirmed. Real clients get real answers; an
+        adversary gets breadcrumbs, traps and shadow responses.</p>
+      </div>
+      <div class="card gtfo">
+        <div class="role">Purple &mdash; out of band</div>
+        <h3>GTFO</h3>
+        <p>Governed Threat Fence Orchestrator. Never inline. It listens for ANTEX signals and,
+        on a <em>contain</em> verdict, opens a network fence and publishes a blocklist the
+        perimeter reads. It also turns telemetry into reusable attacker profiles.</p>
+      </div>
+      <div class="card artrekha">
+        <div class="role">Red &mdash; governed</div>
+        <h3>ARTREKHA</h3>
+        <p>The governed fleet and evaluation harness that drives <span class="chip artex">ARTEX</span>,
+        the attack agent, under signed scope. It is how the defense is exercised continuously and
+        kept honest &mdash; a real adversary on a leash.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px"><a href="architecture.html">See how they interlock &rarr;</a></p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">The premise</span>Four prongs, four elevations</h2>
+    <p>
+      The apparatus exists to serve a single idea: a credible defense program works the whole
+      lifecycle at once. Each prong sits at a different <em>elevation</em> &mdash; from the outside-in
+      perimeter view down to the per-request ground truth &mdash; and each hands off to the next.
+    </p>
+
+    <div class="prong p1">
+      <span class="num">PRONG 01 &middot; perimeter</span>
+      <h3>External attack surface control</h3>
+      <p class="elev">elevation: outside-in &middot; disposition: preventive</p>
+      <p>Inventory what is exposed, reduce it to the minimum, and control what remains. You cannot
+      defend what you have not enumerated, and every removed endpoint is an attack you never have to detect.</p>
+    </div>
+
+    <div class="prong p2">
+      <span class="num">PRONG 02 &middot; ingress</span>
+      <h3>Vulnerability management</h3>
+      <p class="elev">elevation: supply line &middot; disposition: preventive &rarr; corrective</p>
+      <p>Govern the third-party dependencies that arrive through the surface you just mapped, then
+      remediate or mitigate what they carry. The surface defines <em>where</em> risk enters; this prong
+      governs <em>what</em> enters.</p>
+    </div>
+
+    <div class="prong p3">
+      <span class="num">PRONG 03 &middot; response</span>
+      <h3>Incident management</h3>
+      <p class="elev">elevation: timeline &middot; disposition: corrective</p>
+      <p>When prevention fails, speed is the whole game: compress time-to-analysis, time-to-containment,
+      and time-to-eradication. The program's job here is to collapse those three clocks.</p>
+    </div>
+
+    <div class="prong p4">
+      <span class="num">PRONG 04 &middot; ground truth</span>
+      <h3>Deception</h3>
+      <p class="elev">elevation: per-request &middot; disposition: detective &rarr; corrective</p>
+      <p>Detect real bad actors with very few false positives, and isolate them. Deception is the
+      lowest, most concrete elevation &mdash; it operates on a single request &mdash; yet it is what makes
+      the three clocks above start on a true signal instead of a guess.</p>
+    </div>
+
+    <p style="margin-top:20px"><a href="four-prongs.html">Read the full framework &mdash; how the prongs relate &rarr;</a></p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">How to read this site</span>The what and the how</h2>
+    <div class="grid c2">
+      <div class="card">
+        <h3>The what</h3>
+        <p>The <a href="four-prongs.html">four-pronged premise</a> &mdash; the defensive lifecycle this
+        program is built to serve, and how the prongs relate across elevations.</p>
+      </div>
+      <div class="card">
+        <h3>The how</h3>
+        <p>The <a href="architecture.html">architecture and components</a>, their
+        <a href="dependencies.html">external dependencies</a>, and the
+        <a href="attacker-governance.html">governed adversary</a> that keeps it all honest.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; ANTEX &bull; GTFO &bull; ARTREKHA</span>
+    <span>Concepts and architecture. Concrete addressing lives in the internal runbook, not here.</span>
+  </div>
+</footer>
+
+</body>
+</html>

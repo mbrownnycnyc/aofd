@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The four-pronged approach &mdash; AOF Defense Program</title>
+<meta name="description" content="The premise of the AOF apparatus: four prongs of defense operating at four elevations of a single lifecycle, and how they relate to one another.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><span class="dot" style="background:linear-gradient(90deg,#3b82f6,#a855f7,#f59e0b)"></span> AOF <b>Defense</b></a>
+  <a class="lnk" href="index.html">Overview</a>
+  <a class="lnk active" href="four-prongs.html">Four prongs</a>
+  <a class="lnk" href="architecture.html">Architecture</a>
+  <a class="lnk" href="dependencies.html">Dependencies</a>
+  <a class="lnk" href="attacker-governance.html">Adversary &amp; governance</a>
+  <span class="spacer"></span>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section style="padding-top:28px">
+    <p class="eyebrow" style="font-family:var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-faint);font-size:12.5px">The what &middot; the premise</p>
+    <h1 style="font-size:clamp(30px,5vw,44px);line-height:1.08;margin:6px 0 16px">The four-pronged approach</h1>
+    <p class="lede">
+      The entire apparatus exists to serve one claim: a defense program is a <strong>lifecycle,
+      not a perimeter</strong>. It must act at four different elevations at once &mdash; from the
+      outside-in view of the attack surface down to the ground truth of a single request &mdash;
+      and each elevation must hand off cleanly to the next. The four prongs below are that lifecycle.
+    </p>
+  </section>
+
+  <figure>
+    <svg viewBox="0 0 880 560" role="img" aria-label="Four elevations of the defensive lifecycle, with handoffs down and a learning feedback loop back up.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#748299"/>
+        </marker>
+        <marker id="arL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#a855f7"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="880" height="560" fill="#080b11"/>
+
+      <!-- elevation axis -->
+      <text x="26" y="40" fill="#6b7688" font-family="monospace" font-size="11" letter-spacing="2">ELEVATION</text>
+      <line x1="30" y1="54" x2="30" y2="494" stroke="#27303f" stroke-width="1"/>
+      <text x="26" y="70" fill="#6b7688" font-family="monospace" font-size="10" transform="rotate(-90 26 70)" text-anchor="end">per-request &nbsp;&nbsp; outside-in</text>
+
+      <!-- Prong 1 -->
+      <rect x="70" y="56" width="690" height="92" rx="9" fill="#0d1626" stroke="#3b82f6" stroke-width="1.3"/>
+      <text x="92" y="84" fill="#93c5fd" font-family="monospace" font-size="12" letter-spacing="2">01 &middot; PERIMETER</text>
+      <text x="92" y="112" fill="#e2e6ee" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600">External attack surface control</text>
+      <text x="92" y="135" fill="#a6b2c5" font-family="Segoe UI, sans-serif" font-size="13">inventory &rarr; reduce &rarr; control &nbsp;&middot;&nbsp; preventive</text>
+      <text x="748" y="108" fill="#6b7688" font-family="monospace" font-size="11" text-anchor="end">outside-in</text>
+
+      <!-- Prong 2 -->
+      <rect x="70" y="168" width="690" height="92" rx="9" fill="#0c1712" stroke="#10b981" stroke-width="1.3"/>
+      <text x="92" y="196" fill="#6ee7b7" font-family="monospace" font-size="12" letter-spacing="2">02 &middot; INGRESS</text>
+      <text x="92" y="224" fill="#e2e6ee" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600">Vulnerability management</text>
+      <text x="92" y="247" fill="#a6b2c5" font-family="Segoe UI, sans-serif" font-size="13">third-party ingress &rarr; remediate / mitigate &nbsp;&middot;&nbsp; preventive &rarr; corrective</text>
+      <text x="748" y="220" fill="#6b7688" font-family="monospace" font-size="11" text-anchor="end">supply line</text>
+
+      <!-- Prong 3 -->
+      <rect x="70" y="280" width="690" height="92" rx="9" fill="#1d170b" stroke="#f59e0b" stroke-width="1.3"/>
+      <text x="92" y="308" fill="#fcd34d" font-family="monospace" font-size="12" letter-spacing="2">03 &middot; RESPONSE</text>
+      <text x="92" y="336" fill="#e2e6ee" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600">Incident management</text>
+      <text x="92" y="359" fill="#a6b2c5" font-family="Segoe UI, sans-serif" font-size="13">analyze &rarr; contain &rarr; eradicate, each one faster &nbsp;&middot;&nbsp; corrective</text>
+      <text x="748" y="332" fill="#6b7688" font-family="monospace" font-size="11" text-anchor="end">timeline</text>
+
+      <!-- Prong 4 -->
+      <rect x="70" y="392" width="690" height="92" rx="9" fill="#180f24" stroke="#a855f7" stroke-width="1.3"/>
+      <text x="92" y="420" fill="#d8b4fe" font-family="monospace" font-size="12" letter-spacing="2">04 &middot; GROUND TRUTH</text>
+      <text x="92" y="448" fill="#e2e6ee" font-family="Segoe UI, sans-serif" font-size="19" font-weight="600">Deception</text>
+      <text x="92" y="471" fill="#a6b2c5" font-family="Segoe UI, sans-serif" font-size="13">detect real actors (few false positives) &rarr; isolate &nbsp;&middot;&nbsp; detective &rarr; corrective</text>
+      <text x="748" y="444" fill="#6b7688" font-family="monospace" font-size="11" text-anchor="end">per-request</text>
+
+      <!-- handoff arrows down (right side) -->
+      <line x1="770" y1="148" x2="770" y2="168" stroke="#748299" stroke-width="1.6" marker-end="url(#ar)"/>
+      <line x1="770" y1="260" x2="770" y2="280" stroke="#748299" stroke-width="1.6" marker-end="url(#ar)"/>
+      <line x1="770" y1="372" x2="770" y2="392" stroke="#748299" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <!-- feedback loop up (left) -->
+      <path d="M58 438 C 20 438, 20 102, 58 102" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arL)"/>
+      <text x="16" y="275" fill="#a855f7" font-family="monospace" font-size="10.5" transform="rotate(-90 16 275)" text-anchor="middle">learning loop: confirmed signal &rarr; smaller surface</text>
+    </svg>
+    <figcaption>Four elevations of one lifecycle. Prongs hand off downward; deception's ground truth feeds a learning loop back to the top.</figcaption>
+  </figure>
+
+  <!-- ===================== PRONGS ===================== -->
+  <section>
+    <h2><span class="kicker">Prong 01 &middot; preventive</span>External attack surface control</h2>
+    <p>The outermost elevation, and the cheapest place to win: <strong>every endpoint you remove is
+    an attack you never have to detect, analyze or contain.</strong> It has three movements, in order.</p>
+    <ul>
+      <li><strong>Inventory.</strong> Enumerate what is actually reachable &mdash; services, ports,
+      routes, and the trust each one implies. You cannot defend, govern or deceive around an asset
+      you did not know was exposed. In this apparatus, <span class="chip artrekha">ARTREKHA</span>'s
+      governed exploration continuously re-derives that inventory from the outside, the way an
+      attacker would, so the map is never a stale spreadsheet.</li>
+      <li><strong>Reduce.</strong> Cut the surface to the minimum the service genuinely needs. Here the
+      protected origin is never addressed directly at all &mdash; <span class="chip antex">ANTEX</span>
+      fronts it, so the surface an attacker sees is a controlled facade, not the real server.</li>
+      <li><strong>Control.</strong> What must remain exposed is held under explicit, signed policy:
+      which routes answer, to whom, and in what mode. Exposure becomes a deliberate decision with an
+      approver, not an accident of configuration drift.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Prong 02 &middot; preventive &rarr; corrective</span>Vulnerability management</h2>
+    <p>One elevation in: the surface tells you <em>where</em> risk can enter; this prong governs
+    <em>what</em> enters through it. Modern services are mostly other people's code, so the dominant
+    risk is the supply line.</p>
+    <ul>
+      <li><strong>Third-party dependency ingress.</strong> Treat every dependency as an ingress point
+      with its own trust boundary. Know what you pull in, from where, and what it is allowed to do once
+      it is inside. This is where surface control and vuln management meet: a dependency is just another
+      part of the attack surface, one that updates itself.</li>
+      <li><strong>Remediation and mitigation.</strong> For what you can fix, remediate at the source
+      (patch, pin, replace). For what you cannot fix in time, mitigate &mdash; constrain the blast radius
+      so a known-vulnerable component cannot reach anything that matters. The pairing is deliberate:
+      remediation closes the hole, mitigation buys the time to close it safely.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Prong 03 &middot; corrective</span>Incident management</h2>
+    <p>Prevention is never perfect, so the third elevation assumes breach and competes on <strong>time</strong>.
+    The program's entire contribution here is to compress three clocks:</p>
+    <div class="grid c3">
+      <div class="card gtfo"><h3>Analysis</h3><p>From alert to understanding. A deception signal arrives
+      <em>pre-triaged</em> &mdash; it already carries the lead-up, so the analyst starts from "what did this
+      confirmed actor do" instead of "is this even real".</p></div>
+      <div class="card gtfo"><h3>Containment</h3><p>From decision to isolation. <span class="chip gtfo">GTFO</span>
+      turns a <em>contain</em> verdict into a live network fence and a perimeter blocklist within a polling
+      interval &mdash; no human in the packet path.</p></div>
+      <div class="card gtfo"><h3>Eradication</h3><p>From isolation to clean. Because the actor was fenced
+      out-of-band and the origin never saw them, eradication is scoped to a known, bounded footprint rather
+      than a hunt across the estate.</p></div>
+    </div>
+    <p style="margin-top:16px">Speed here is bought at the elevation below. The incident clocks only start
+    fairly when the triggering signal is trustworthy &mdash; which is the job of the fourth prong.</p>
+  </section>
+
+  <section>
+    <h2><span class="kicker">Prong 04 &middot; detective &rarr; corrective</span>Deception</h2>
+    <p>The lowest, most concrete elevation: a single request, right now. Deception answers the question
+    every other prong depends on &mdash; <strong>is this caller an adversary, or just noise?</strong></p>
+    <ul>
+      <li><strong>Detect bad actors, reducing false positives.</strong> A normal client never trips a
+      well-built deception layer, because it never looks for things that are not advertised. An actor who
+      follows a planted breadcrumb or uses a planted credential has <em>declared intent</em>. That is a
+      near-zero-false-positive signal &mdash; the scarcest thing in all of detection.</li>
+      <li><strong>Isolate those actors.</strong> Once intent is confirmed, the actor is moved onto shadow
+      responses and handed to containment. The real service stops being involved; the attacker keeps talking
+      to a facade while the fence goes up behind them.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <!-- ===================== RELATIONSHIP ===================== -->
+  <section>
+    <h2><span class="kicker">The relationship</span>How the four prongs relate</h2>
+    <p>The prongs are not four teams doing four unrelated jobs. They are one lifecycle read at four
+    elevations, and each depends on the ones around it:</p>
+
+    <h3>They descend &mdash; prevention to ground truth</h3>
+    <p>Read top to bottom, the prongs move from the <em>cheapest and broadest</em> to the
+    <em>most precise and expensive</em>. Surface control stops attacks in bulk without ever identifying
+    anyone. Vulnerability management narrows what the remaining surface can carry. Incident management
+    handles the specific thing that got through. Deception adjudicates the single request. You want as
+    much work as possible done high up, where it is cheap &mdash; every prong exists to reduce the load on
+    the one below it.</p>
+
+    <h3>They hand off &mdash; each feeds the next</h3>
+    <div class="flow">
+      <span class="step">surface defines where risk enters</span><span class="arr">&rarr;</span>
+      <span class="step">vuln mgmt governs what enters</span><span class="arr">&rarr;</span>
+      <span class="step">incident mgmt handles what got through</span><span class="arr">&rarr;</span>
+      <span class="step">deception says who it really was</span>
+    </div>
+    <p>The handoff is literal in the architecture: a deception verdict is the event that starts the
+    incident clocks, and the containment action is itself a temporary reduction of the attack surface &mdash;
+    prong 4 reaching back up to prong 1.</p>
+
+    <h3>They loop &mdash; the bottom teaches the top</h3>
+    <p>The most important relationship runs backwards. Ground truth from deception &mdash; who actually
+    attacked, how, and what they reached for &mdash; is the highest-quality input the upper prongs can get.
+    A confirmed actor's behaviour becomes a reusable profile; that profile sharpens the inventory
+    (what are they probing that we forgot we exposed?), prioritizes vulnerability work (what are they
+    actually exploiting?), and pre-warms incident response (we have seen this shape before). Deception is
+    the lowest elevation but the richest sensor, and the <span style="color:#a855f7">learning loop</span>
+    is how its signal climbs back to the top and shrinks the surface for next time.</p>
+
+    <div class="callout">
+      <h4>Why four, and why these four</h4>
+      <p>Drop any one and the lifecycle leaks. Without <strong>surface control</strong> you defend an
+      unbounded problem. Without <strong>vulnerability management</strong> your minimized surface still
+      ships someone else's bug. Without <strong>incident management</strong> you detect breaches you cannot
+      act on. Without <strong>deception</strong> every alert is a maybe, and the other three prongs spend
+      their budget on false positives. Together they cover prevent &rarr; detect &rarr; respond &rarr; learn,
+      which is the whole lifecycle.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="kicker">From premise to apparatus</span>Which system serves which prong</h2>
+    <table>
+      <thead><tr><th>Prong</th><th>Primary system</th><th>How it is served</th></tr></thead>
+      <tbody>
+        <tr><td><strong>01 Surface control</strong></td><td><span class="chip artrekha">ARTREKHA</span> + <span class="chip antex">ANTEX</span></td><td>Governed exploration re-derives the external inventory; ANTEX fronts the origin so the real surface is never exposed.</td></tr>
+        <tr><td><strong>02 Vulnerability mgmt</strong></td><td><span class="chip artrekha">ARTREKHA</span></td><td>Continuous adversary emulation surfaces exploitable dependency and configuration weaknesses before an outsider does.</td></tr>
+        <tr><td><strong>03 Incident mgmt</strong></td><td><span class="chip gtfo">GTFO</span></td><td>Pre-triaged signals, one-interval containment via fence + perimeter feed, bounded eradication footprint.</td></tr>
+        <tr><td><strong>04 Deception</strong></td><td><span class="chip antex">ANTEX</span></td><td>Inline L7 traps and shadow responses produce a near-zero-false-positive verdict on each client.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px"><a href="architecture.html">Now the how &mdash; the architecture and components &rarr;</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>AOF Defense Program &middot; the four-pronged premise</span>
+    <span>Prevent &bull; detect &bull; respond &bull; learn</span>
+  </div>
+</footer>
+
+</body>
+</html>
