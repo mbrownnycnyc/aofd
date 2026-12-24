@@ -1,5 +1,5 @@
 /* AOF Defense Program - command-console aesthetic
-   ANTEX blue #3b82f6 | GTFO amber #f59e0b | ARTREKHA red #dc2626 | ARTEX purple #9333ea
+   ANTEX blue #3b82f6 | GTFO purple #a855f7 | ARTREKHA red #dc2626 | ARTEX amber #f59e0b
    Emerald #10b981 for real origins / healthy state. Base near-black #080b11. */
 
 :root {
@@ -13,9 +13,9 @@
   --ink-dim:   #a6b2c5;
   --ink-faint: #6b7688;
   --antex:     #3b82f6;
-  --gtfo:      #f59e0b;
+  --gtfo:      #a855f7;
   --artrekha:  #dc2626;
-  --artex:     #a855f7;
+  --artex:     #f59e0b;
   --emerald:   #10b981;
   --radius:    10px;
   --maxw:      920px;
@@ -124,9 +124,9 @@ code {
   background: #ffffff08; white-space: nowrap;
 }
 .chip.antex    { color: #93c5fd; border-color: #3b82f655; }
-.chip.gtfo     { color: #fcd34d; border-color: #f59e0b55; }
+.chip.gtfo     { color: #d8b4fe; border-color: #a855f755; }
 .chip.artrekha { color: #fca5a5; border-color: #dc262655; }
-.chip.artex    { color: #d8b4fe; border-color: #a855f755; }
+.chip.artex    { color: #fcd34d; border-color: #f59e0b55; }
 .chip.ext      { color: #6ee7b7; border-color: #10b98155; }
 
 /* prong banners */
@@ -139,10 +139,11 @@ code {
 .prong h3 { margin: 4px 0 6px; font-size: 21px; }
 .prong .elev { font-size: 13.5px; color: var(--ink-faint); font-family: var(--mono); }
 
-.p1 { --c: var(--antex); }
-.p2 { --c: var(--emerald); }
-.p3 { --c: var(--gtfo); }
-.p4 { --c: var(--artex); }
+/* elevation palette - fixed per lifecycle band, independent of system brand colors */
+.p1 { --c: #3b82f6; }  /* perimeter   - blue   */
+.p2 { --c: #10b981; }  /* ingress     - green  */
+.p3 { --c: #f59e0b; }  /* response    - amber  */
+.p4 { --c: #a855f7; }  /* ground truth - purple */
 
 /* callout / refusal note */
 .callout {
