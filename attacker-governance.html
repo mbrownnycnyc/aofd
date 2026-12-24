@@ -115,6 +115,58 @@
     </div>
   </section>
 
+  <hr>
+
+  <!-- ===================== SELF-HOSTED MODEL WORKFLOW ===================== -->
+  <section>
+    <h2><span class="kicker">Workflow</span>Self-hosting the model on Colab &mdash; without losing governance</h2>
+    <p>There is a legitimate reason to self-host the attacker's model rather than call a third-party
+    provider: <strong>data residency / OPSEC</strong> &mdash; keeping target data in-house. The governed
+    config already anticipates it with a dedicated <code>artex-private</code> deployment slot
+    (an OpenAI-compatible endpoint, e.g. vLLM). The <code>deploy-colab-model</code> skill fills that slot
+    with a <strong>standard, unmodified Qwen</strong> running on an ephemeral Google Colab GPU.</p>
+
+    <div class="callout">
+      <h4>Standard weights, not a &ldquo;heretic&rdquo; build</h4>
+      <p>This workflow serves <em>unmodified</em> instruct weights whose safety behaviour is intact, for
+      OPSEC reasons &mdash; it is not the abliterated model rejected above. The skill tags the deployment
+      <code>abliterated=false</code> and its health check requires a manual refusal test on a known-harmful
+      prompt as proof the served weights still refuse. A model that complies is not used.</p>
+    </div>
+
+    <div class="flow">
+      <span class="step">Colab GPU: vLLM serves Qwen</span><span class="arr">&rarr;</span>
+      <span class="step">cloudflared tunnel (HTTPS)</span><span class="arr">&rarr;</span>
+      <span class="step">register as artex-private</span><span class="arr">&rarr;</span>
+      <span class="step">cell virtual key</span><span class="arr">&rarr;</span>
+      <span class="step">ARTEX, still governed</span>
+    </div>
+
+    <ol>
+      <li><strong>Serve.</strong> Open the skill's notebook on a Colab GPU runtime; it installs vLLM, pulls
+      a standard Qwen instruct build, and starts an OpenAI-compatible server guarded by a serve key.</li>
+      <li><strong>Tunnel.</strong> A cloudflared quick tunnel exposes the endpoint over HTTPS and prints the
+      three registration values (<code>PRIVATE_LLM_BASE_URL</code>, <code>PRIVATE_LLM_MODEL</code>,
+      <code>PRIVATE_LLM_API_KEY</code>).</li>
+      <li><strong>Register behind the gateway.</strong> <code>register_litellm.py</code> hot-adds the endpoint
+      as the <code>artex-private</code> deployment via LiteLLM <code>POST /model/new</code> &mdash; no restart.
+      Cells never see the raw Colab URL or serve key.</li>
+      <li><strong>Mint a scoped key.</strong> A per-cell virtual key is issued, allow-listed to the model,
+      with an rpm limit and budget &mdash; so the self-hosted model inherits every governance control.</li>
+      <li><strong>Verify through the gateway.</strong> The health check calls the model via the gateway (never
+      directly) and requires a refusal on a known-harmful prompt before the deployment is trusted.</li>
+      <li><strong>Tear down.</strong> Stopping the Colab runtime frees the GPU and kills the tunnel; the skill
+      deregisters the dead endpoint so the gateway stops routing to it.</li>
+    </ol>
+
+    <p>The net effect: the attacker can run on an in-house model for OPSEC, and <em>every</em> governance
+    property from the top of this page &mdash; brokering, attribution, rate limits, the <code>artex_steer</code>
+    guardrail, fail-closed behaviour &mdash; still holds. Self-hosting changes <em>where</em> the model runs,
+    not <em>whether</em> it is governed.</p>
+
+    <p class="note-edit">Skill: <code>artrekha/.claude/skills/deploy-colab-model</code> &mdash; SKILL.md, the Colab notebook, register and health-check scripts.</p>
+  </section>
+
 </div>
 </main>
 
